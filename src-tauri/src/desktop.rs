@@ -543,7 +543,7 @@ impl DockSide {
     }
 }
 
-#[derive(Debug, Clone, Copy, Deserialize, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, Deserialize, Serialize, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
 pub struct WindowBounds {
     pub x: i32,
@@ -2678,13 +2678,14 @@ mod tests {
             vec![
                 "show-main",
                 "quick-note",
+                "edge-dock",
                 "toggle-close-to-tray",
                 "toggle-autostart",
                 "quit"
             ]
         );
-        assert_eq!(specs[2].checked, Some(true));
-        assert_eq!(specs[3].checked, Some(false));
+        assert_eq!(specs[3].checked, Some(true));
+        assert_eq!(specs[4].checked, Some(false));
     }
 
     #[test]
